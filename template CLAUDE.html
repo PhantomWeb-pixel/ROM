@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salon Atlas — Coiffure & Barbier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1C1A17;
+    --stone: #F3EAD9;
+    --brass: #A9832E;
+    --rust: #8C3B2E;
+    --paper: #FAF6EE;
+    --line: rgba(28,26,23,0.15);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--stone);
+    color: var(--ink);
+    font-family: 'Work Sans', sans-serif;
+    line-height: 1.5;
+  }
+
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', serif;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .mono {
+    font-family: 'Space Mono', monospace;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ---------- Barber-pole divider (signature element) ---------- */
+  .pole-divider {
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(
+      -45deg,
+      var(--rust) 0px, var(--rust) 14px,
+      var(--paper) 14px, var(--paper) 28px,
+      var(--brass) 28px, var(--brass) 42px,
+      var(--paper) 42px, var(--paper) 56px
+    );
+    background-size: 79px 10px;
+    animation: pole-scroll 3.5s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pole-divider { animation: none; }
+  }
+  @keyframes pole-scroll {
+    from { background-position: 0 0; }
+    to   { background-position: 79px 0; }
+  }
+
+  /* ---------- Nav ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--stone);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 20px 32px;
+    max-width: 1120px;
+    margin: 0 auto;
+  }
+  .brand {
+    font-size: 22px;
+    font-weight: 700;
+  }
+  .brand span { color: var(--rust); }
+  .nav-links {
+    display: flex;
+    gap: 32px;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .nav-links a {
+    padding-bottom: 4px;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s ease;
+  }
+  .nav-links a:hover, .nav-links a:focus-visible {
+    border-color: var(--rust);
+  }
+  .nav-cta {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 10px 20px;
+    border-radius: 2px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .nav-cta:hover { background: var(--rust); }
+  @media (max-width: 720px) {
+    .nav-links { display: none; }
+  }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding: 100px 0 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--rust);
+    margin-bottom: 18px;
+    display: block;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 5.2vw, 68px);
+    line-height: 1.03;
+    margin-bottom: 24px;
+  }
+  .hero p.lede {
+    font-size: 18px;
+    max-width: 44ch;
+    color: rgba(28,26,23,0.75);
+    margin-bottom: 32px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--rust);
+    color: var(--paper);
+    padding: 15px 28px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-block;
+    transition: transform 0.15s ease, background 0.2s ease;
+  }
+  .btn-primary:hover { background: var(--ink); transform: translateY(-1px); }
+  .btn-secondary {
+    border: 1px solid var(--ink);
+    padding: 15px 28px;
+    border-radius: 2px;
+    font-weight: 600;
+    font-size: 15px;
+    display: inline-block;
+  }
+  .btn-secondary:hover { background: var(--ink); color: var(--paper); }
+
+  /* Zellige-inspired geometric motif, pure CSS */
+  .motif {
+    aspect-ratio: 1;
+    border-radius: 4px;
+    background-color: var(--ink);
+    background-image:
+      linear-gradient(135deg, var(--brass) 25%, transparent 25%),
+      linear-gradient(225deg, var(--brass) 25%, transparent 25%),
+      linear-gradient(45deg, var(--rust) 25%, transparent 25%),
+      linear-gradient(315deg, var(--rust) 25%, transparent 25%);
+    background-position: 0 0, 20px 0, 20px -20px, 0px 20px;
+    background-size: 40px 40px;
+    position: relative;
+  }
+  .motif::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, transparent 0%, var(--ink) 72%);
+    opacity: 0.55;
+  }
+
+  /* ---------- Section shell ---------- */
+  section { padding: 84px 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    margin-bottom: 48px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .section-head .eyebrow { margin-bottom: 8px; }
+  .section-note {
+    max-width: 34ch;
+    font-size: 15px;
+    color: rgba(28,26,23,0.65);
+  }
+
+  /* ---------- Services / price board ---------- */
+  .board {
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 48px;
+  }
+  .board .section-head h2, .board .eyebrow { color: var(--paper); }
+  .board .eyebrow { color: var(--brass); }
+  .price-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 18px 0;
+    border-bottom: 1px dotted rgba(250,246,238,0.25);
+  }
+  .price-row:last-child { border-bottom: none; }
+  .price-name { font-size: 17px; font-weight: 500; white-space: nowrap; }
+  .price-leader {
+    flex: 1;
+    border-bottom: 1px dotted rgba(250,246,238,0.35);
+    transform: translateY(-5px);
+  }
+  .price-amount {
+    font-family: 'Space Mono', monospace;
+    font-size: 17px;
+    color: var(--brass);
+    white-space: nowrap;
+  }
+  .price-desc {
+    font-size: 13px;
+    color: rgba(250,246,238,0.55);
+    width: 100%;
+    margin-top: -10px;
+    margin-bottom: 4px;
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .gallery-item {
+    aspect-ratio: 3/4;
+    border-radius: 3px;
+    position: relative;
+    overflow: hidden;
+  }
+  .gallery-item span {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    color: var(--paper);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  @media (max-width: 860px) {
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- Team ---------- */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+  .team-card { text-align: left; }
+  .team-photo {
+    aspect-ratio: 1;
+    border-radius: 3px;
+    margin-bottom: 16px;
+  }
+  .team-card h3 { font-size: 20px; margin-bottom: 4px; }
+  .team-role {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+  }
+  @media (max-width: 720px) {
+    .team-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Testimonial ---------- */
+  .testimonial {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 56px;
+    text-align: center;
+  }
+  .testimonial blockquote {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(22px, 2.6vw, 30px);
+    line-height: 1.4;
+    max-width: 32ch;
+    margin: 0 auto 24px;
+  }
+  .testimonial cite {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    font-style: normal;
+    color: rgba(28,26,23,0.6);
+  }
+
+  /* ---------- Contact ---------- */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+  }
+  .info-row {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .info-row:first-child { padding-top: 0; }
+  .info-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rust);
+    width: 110px;
+    flex-shrink: 0;
+    padding-top: 3px;
+  }
+  .map-block {
+    background: var(--ink);
+    border-radius: 4px;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--paper);
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    text-align: center;
+    padding: 24px;
+  }
+  @media (max-width: 720px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    padding: 40px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: rgba(28,26,23,0.55);
+  }
+
+  ::selection { background: var(--rust); color: var(--paper); }
+
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--rust);
+    outline-offset: 2px;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">SALON <span>ATLAS</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#team">Équipe</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a class="nav-cta" href="#contact">Réserver</a>
+  </div>
+</nav>
+
+<div class="pole-divider" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Coiffure & Barbier — Depuis 2014</span>
+      <h1>Le geste précis, la tradition qui reste.</h1>
+      <p class="lede">Un salon de quartier où le rasoir et les ciseaux gardent la même exigence depuis toujours. Coupe, taille de barbe et rituel du rasage traditionnel.</p>
+      <div class="hero-ctas">
+        <a class="btn-primary" href="#contact">Prendre rendez-vous</a>
+        <a class="btn-secondary" href="#services">Voir les tarifs</a>
+      </div>
+    </div>
+    <div class="motif" role="img" aria-label="Motif géométrique décoratif inspiré du zellige"></div>
+  </div>
+</header>
+
+<section id="services">
+  <div class="wrap">
+    <div class="board">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">La carte</span>
+          <h2>Services & tarifs</h2>
+        </div>
+        <p class="section-note" style="color: rgba(250,246,238,0.6);">Prix fixes, sans surprise. Chaque prestation commence par un diagnostic de 2 minutes.</p>
+      </div>
+
+      <div class="price-row">
+        <span class="price-name">Coupe classique</span>
+        <span class="price-leader"></span>
+        <span class="price-amount">80 DH</span>
+      </div>
+      <div class="price-desc">Shampoing, coupe aux ciseaux, coiffage.</div>
+
+      <div class="price-row">
+        <span class="price-name">Taille de barbe</span>
+        <span class="price-leader"></span>
+        <span class="price-amount">50 DH</span>
+      </div>
+      <div class="price-desc">Dessin, tondeuse et finition au rasoir.</div>
+
+      <div class="price-row">
+        <span class="price-name">Rasage traditionnel</span>
+        <span class="price-leader"></span>
+        <span class="price-amount">70 DH</span>
+      </div>
+      <div class="price-desc">Serviette chaude, savon, rasoir au fil.</div>
+
+      <div class="price-row">
+        <span class="price-name">Coupe + Barbe</span>
+        <span class="price-leader"></span>
+        <span class="price-amount">120 DH</span>
+      </div>
+      <div class="price-desc">Formule complète, notre plus demandée.</div>
+
+      <div class="price-row">
+        <span class="price-name">Soin du visage</span>
+        <span class="price-leader"></span>
+        <span class="price-amount">60 DH</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Le travail</span>
+        <h2>Coupes récentes</h2>
+      </div>
+      <p class="section-note">Un aperçu du salon et des finitions du jour.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background: linear-gradient(160deg, #8C3B2E, #1C1A17);"><span>Dégradé net</span></div>
+      <div class="gallery-item" style="background: linear-gradient(160deg, #A9832E, #1C1A17);"><span>Barbe pleine</span></div>
+      <div class="gallery-item" style="background: linear-gradient(160deg, #1C1A17, #4a3f33);"><span>Rasage à l'ancienne</span></div>
+      <div class="gallery-item" style="background: linear-gradient(160deg, #8C3B2E, #A9832E);"><span>Coupe texturée</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">La maison</span>
+        <h2>Les artisans</h2>
+      </div>
+      <p class="section-note">Trois paires de mains, une seule exigence de précision.</p>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-photo" style="background: linear-gradient(150deg, #1C1A17, #8C3B2E);"></div>
+        <h3>Youssef</h3>
+        <div class="team-role">Fondateur, 18 ans d'expérience</div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background: linear-gradient(150deg, #1C1A17, #A9832E);"></div>
+        <h3>Hamza</h3>
+        <div class="team-role">Spécialiste barbe</div>
+      </div>
+      <div class="team-card">
+        <div class="team-photo" style="background: linear-gradient(150deg, #A9832E, #8C3B2E);"></div>
+        <h3>Karim</h3>
+        <div class="team-role">Coupes modernes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="testimonial">
+      <blockquote>"Le seul salon où je ressors avec exactement ce que j'avais demandé, à chaque fois."</blockquote>
+      <cite>— Client depuis 2019</cite>
+    </div>
+  </div>
+</section>
+
+<div class="pole-divider" aria-hidden="true"></div>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Nous trouver</span>
+        <h2>Réservez votre créneau</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div>
+        <div class="info-row">
+          <span class="info-label">Adresse</span>
+          <span>12 Rue Atlas, Quartier Habous, Meknès</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Téléphone</span>
+          <span>+212 6 00 00 00 00</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Horaires</span>
+          <span>Lun–Sam, 9h00–20h00 · Fermé le dimanche</span>
+        </div>
+        <div class="info-row">
+          <span class="info-label">Réseaux</span>
+          <span>Instagram · Facebook · WhatsApp</span>
+        </div>
+        <div style="margin-top: 28px;">
+          <a class="btn-primary" href="#">Réserver sur WhatsApp</a>
+        </div>
+      </div>
+      <div class="map-block">Emplacement de la carte Google Maps</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="width:100%; display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+    <span>© 2026 Salon Atlas</span>
+    <span class="mono">Fait avec soin, à Meknès</span>
+  </div>
+</footer>
+
+</body>
+</html>
